@@ -1,0 +1,42 @@
+from colorama import Fore, Style, init
+
+init()
+
+mensagens_niveis = [
+    {"situacao": "Muito baixo (crítico)", "cor": Fore.RED},  # Nível 1
+    {"situacao": "Baixo", "cor": Fore.YELLOW},  # Nível 2
+    {"situacao": "Médio", "cor": Fore.GREEN},  # Nível 3
+    {"situacao": "Alto", "cor": Fore.CYAN},  # Nível 4
+    {"situacao": "Muito alto (alerta)", "cor": Fore.BLUE},  # Nível 5
+]
+
+print(" Sistema de Controle de Níveis de Água ")
+print("Digite 'sair' a qualquer momento para encerrar o programa.\n")
+
+while True:
+    entrada = input("Digite o nível atual do reservatório (1 a 5): ").strip()
+
+    if entrada.lower() == "sair":
+        print("Encerrando o sistema de monitoramento...")
+        break
+
+    if entrada.isdigit():
+        nivel = int(entrada)
+
+        if 1 <= nivel <= 5:
+            dados_nivel = mensagens_niveis[nivel - 1]
+
+            print(
+                f"Situação atual: {dados_nivel['cor']}{dados_nivel['situacao']}"
+            )
+
+            print(Style.RESET_ALL)
+
+        else:
+            print(
+                f"{Fore.MAGENTA}Aviso: Nível {nivel} inválido. Insira um valor de 1 a 5.{Style.RESET_ALL}\n"
+            )
+    else:
+        print(
+            f"{Fore.MAGENTA}Erro: Por favor, insira um número inteiro válido ou 'sair'.{Style.RESET_ALL}\n"
+        )
